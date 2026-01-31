@@ -1,0 +1,26 @@
+﻿@model IEnumerable<AlquilerVehiculos.Models.Alquiler>
+
+<h2>Alquileres</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Vehículo</th>
+            <th>Cliente</th>
+            <th>Fecha de Alquiler</th>
+            <th>Fecha de Devolución</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var alquiler in Model)
+        {
+            <tr>
+                <td>@alquiler.Vehiculo.Marca @alquiler.Vehiculo.Modelo</td>
+                <td>@alquiler.Cliente.Nombre @alquiler.Cliente.Apellido</td>
+                <td>@alquiler.FechaAlquiler.ToString("dd/MM/yyyy")</td>
+                <td>@alquiler.FechaDevolucion?.ToString("dd/MM/yyyy")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+

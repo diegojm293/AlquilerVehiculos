@@ -1,0 +1,38 @@
+﻿@model AlquilerVehiculos.Models.Alquiler
+
+<h2>Registrar Alquiler</h2>
+
+<form method="post">
+    <div class="form-group">
+        <label for="VehiculoId">Vehículo</label>
+        <select class="form-control" id="VehiculoId" name="VehiculoId" required>
+            @foreach (var vehiculo in ViewData["Vehiculos"] as List<AlquilerVehiculos.Models.Vehiculo>)
+            {
+                <option value="@vehiculo.VehiculoId">@vehiculo.Marca @vehiculo.Modelo</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="ClienteId">Cliente</label>
+        <select class="form-control" id="ClienteId" name="ClienteId" required>
+            @foreach (var cliente in ViewData["Clientes"] as List<AlquilerVehiculos.Models.Cliente>)
+            {
+                <option value="@cliente.ClienteId">@cliente.Nombre @cliente.Apellido</option>
+            }
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="FechaAlquiler">Fecha de Alquiler</label>
+        <input type="date" class="form-control" id="FechaAlquiler" name="FechaAlquiler" required />
+    </div>
+
+    <div class="form-group">
+        <label for="FechaDevolucion">Fecha de Devolución</label>
+        <input type="date" class="form-control" id="FechaDevolucion" name="FechaDevolucion" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Registrar</button>
+</form>
+
